@@ -9,3 +9,12 @@
 - name: Start docker service
   become: true
   ansible.builtin.service: name=docker state=started enabled=yes
+
+- name: Docker prune cronjob
+  become: true
+  ansible.builtin.cron:
+    name: "Daily docker prune"
+    minute: "30"
+    hour: "2"
+    job: "0 3 * * * /usr/bin/docker system prune -fa"
+    state: present
