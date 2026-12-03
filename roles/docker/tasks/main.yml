@@ -16,5 +16,5 @@
     name: "Daily docker prune"
     minute: "30"
     hour: "2"
-    job: "0 3 * * * /usr/bin/docker system prune -fa"
+    job: "/usr/bin/docker system prune -fa"
     state: present
